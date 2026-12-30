@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colecta — Donantes y donativos sin hojas de cálculo | Congregaciones, fundaciones y ONG</title>
+<meta name="description" content="Precios claros desde 0 €. Colecta ordena los donantes y donativos de tu congregación, fundación u ONG pequeña: registro en segundos, campañas, certificados de donación, resumen anual tipo modelo 182 y calculadora de deducción fiscal. Gratis para empezar.">
+<link rel="canonical" href="https://colecta-app.netlify.app/">
+<meta property="og:title" content="Colecta — Donantes y donativos en orden">
+<meta property="og:description" content="El panel sencillo para gestionar donantes, donativos, campañas y certificados de tu entidad.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://colecta-app.netlify.app/">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-16.png" sizes="16x16" type="image/png">
+<link rel="apple-touch-icon" href="img/logo-colecta-192.png">
+<meta property="og:image" content="https://colecta-app.netlify.app/img/logo-colecta-horizontal.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Colecta","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":[{"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Entidad","price":"12","priceCurrency":"EUR"},{"@type":"Offer","name":"Entidad Plus","price":"24","priceCurrency":"EUR"}],"description":"Gestión de donantes y donativos para congregaciones, fundaciones y entidades sin ánimo de lucro en España."}</script>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#" id="brandHome"><img src="img/logo-colecta.png" alt="" width="34" height="34"> Colecta</a>
+  <nav id="topNav">
+    <a href="#calculadora">Calculadora fiscal</a>
+    <a href="#como">Cómo funciona</a>
+    <a href="#precios">Precios</a>
+    <a href="guia-modelo-182.html">Guía modelo 182</a>
+    <button class="btn small" id="navLogin">Entrar</button>
+    <button class="btn small primary" id="navRegister">Crear cuenta gratis</button>
+  </nav>
+</header>
+
+<main id="landing">
+  <section class="hero">
+    <h1>Los donativos de tu entidad, en orden. Sin hojas de cálculo.</h1>
+    <p class="lead">Colecta es el panel sencillo para congregaciones, parroquias, fundaciones y ONG pequeñas: registra donantes y donativos en segundos, sigue tus campañas, emite certificados y llega a enero con el resumen anual ya hecho.</p>
+    <div class="cta">
+      <button class="btn primary big" data-go="register">Crear cuenta de mi entidad</button>
+      <button class="btn big" id="demoBtn">Ver demo con datos de ejemplo</button>
+    </div>
+    <p class="muted" id="modeNote"></p>
+    <div class="stats">
+      <div><strong>10 s</strong><span>registrar un donativo</span></div>
+      <div><strong>1 clic</strong><span>certificado anual</span></div>
+      <div><strong>Enero</strong><span>resumen listo, sin prisas</span></div>
+    </div>
+  </section>
+
+  <section class="grid3" id="como">
+    <article class="card"><h3>👥 Donantes</h3><p>Alta, búsqueda e historial de cada donante, con su NIF para el certificado y aviso de agradecimiento pendiente.</p></article>
+    <article class="card"><h3>💶 Donativos y campañas</h3><p>Bizum, transferencia, efectivo o tarjeta. Objetivos de campaña con progreso compartible y donantes recurrentes controlados.</p></article>
+    <article class="card"><h3>🧾 Certificados y resumen anual</h3><p>Certificado imprimible por donante y año, y borrador orientativo tipo modelo 182 para revisar con tu gestoría.</p></article>
+  </section>
+
+  <section id="precios" aria-labelledby="preciosTitulo">
+    <h2 id="preciosTitulo" class="sectionTitle">Precios claros, sin permanencia</h2>
+    <p class="lead center">Colecta no cobra comisión por donativo: lo que dona tu comunidad es para tu entidad. Empieza gratis y cambia de plan solo si lo necesitas.</p>
+    <div class="grid3 pricing">
+      <article class="card priceCard">
+        <h3>Gratis</h3>
+        <p class="price">0 €</p>
+        <p class="muted">Para entidades que empiezan a ordenar sus donantes.</p>
+        <ul class="ticks">
+          <li>Hasta 50 donantes</li>
+          <li>1 usuario</li>
+          <li>Certificados básicos</li>
+          <li>Resumen anual básico</li>
+        </ul>
+        <button class="btn big full" data-go="register">Crear cuenta gratis</button>
+      </article>
+      <article class="card priceCard featured">
+        <p class="badge">El más útil</p>
+        <h3>Entidad</h3>
+        <p class="price">12 €<span>/mes</span></p>
+        <p class="muted">o 120 €/año. Para el día a día completo de tu entidad.</p>
+        <ul class="ticks">
+          <li>Donantes ilimitados</li>
+          <li>Varios usuarios</li>
+          <li>Campañas públicas</li>
+          <li>Recordatorios</li>
+          <li>Importación de datos</li>
+        </ul>
+        <a class="btn primary big full" href="https://mepudadmin.gumroad.com/l/colecta-entidad" target="_blank" rel="noopener">Contratar Entidad</a>
+        <p class="muted small center">Pago seguro con Gumroad. Gumroad emite la factura/recibo de la compra. Tras contratar, escribe a <a href="mailto:administracion.mepud@gmail.com">administracion.mepud@gmail.com</a> para activar tu entidad.</p>
+      </article>
+      <article class="card priceCard">
+        <h3>Entidad Plus</h3>
+        <p class="price">24 €<span>/mes</span></p>
+        <p class="muted">Para entidades con más estructura o varias sedes.</p>
+        <ul class="ticks">
+          <li>Todo lo del plan Entidad</li>
+          <li>Multi-sede y campañas avanzadas</li>
+          <li>Soporte prioritario</li>
+          <li>Exportaciones avanzadas</li>
+        </ul>
+        <button class="btn big full" data-go="register">Registrar mi interés</button>
+      </article>
+    </div>
+    <div class="card founding">
+      <h3>Contratación y factura</h3>
+      <p>El plan <strong>Entidad (12 €/mes)</strong> se contrata con pago seguro a través de Gumroad, que emite la factura/recibo de la compra para tu entidad. Tras contratar, escribe a <a href="mailto:administracion.mepud@gmail.com">administracion.mepud@gmail.com</a> con el correo de compra y el nombre de tu entidad para activar tu cuenta.</p>
+      <p class="muted small">Sin permanencia en ningún plan y sin comisión por donativo. Puedes empezar con el plan Gratis y cambiar solo si lo necesitas.</p>
+    </div>
+  </section>
+
+  <section class="card calc" id="calculadora">
+    <h2>Calculadora de deducción fiscal del donante</h2>
+    <p>Orientativa para personas físicas en territorio común que donan a entidades acogidas a la Ley 49/2002: <strong>80 % de los primeros 250 €</strong> y <strong>40 % del resto</strong> (45 % si donas a la misma entidad tres años seguidos sin bajar el importe). Límite: la base no puede superar el 10 % de tu base liquidable.</p>
+    <div class="formgrid">
+      <label>Donativo anual (€)<input id="calcAmount" type="number" min="0" step="1" value="250"></label>
+      <label>Base liquidable (€, opcional)<input id="calcBase" type="number" min="0" step="100" placeholder="Ej. 30000"></label>
+      <label class="check"><input id="calcRecurrent" type="checkbox"> Recurrente 3 años a la misma entidad</label>
+    </div>
+    <div class="calcOut" id="calcOut"></div>
+    <p class="muted small">Cálculo orientativo, no asesoramiento fiscal. Revisa la normativa vigente y si la entidad está acogida al régimen de mecenazgo antes de declarar.</p>
+  </section>
+
+  <section class="card">
+    <h2>Enero sin sustos: modelo 182 paso a paso</h2>
+    <p>Qué es, quién debe presentarlo, qué datos necesitas de cada donante y los errores que más se repiten. Guía práctica para llegar a enero con el resumen ya hecho.</p>
+    <p><a class="btn" href="guia-modelo-182.html">Leer la guía del modelo 182</a></p>
+  </section>
+
+  <section class="card">
+    <h2>Hecha para el día a día real</h2>
+    <ul class="ticks">
+      <li>Importa tus donantes y donativos desde CSV y exporta cuando quieras: tus datos son tuyos.</li>
+      <li>Recordatorios de agradecimiento para que ningún donante se quede sin su «gracias».</li>
+      <li>Promesas recurrentes con fecha de próximo cargo, para prever ingresos.</li>
+      <li>Privacidad RGPD: minimización de datos, consentimiento y derechos de los donantes.</li>
+    </ul>
+  </section>
+</main>
+
+<main id="auth" class="hidden">
+  <section class="card authcard">
+    <h2 id="authTitle">Crear cuenta de entidad</h2>
+    <form id="authForm">
+      <div id="orgFields">
+        <label>Nombre de la entidad<input id="orgName" placeholder="Ej. Fundación Esperanza"></label>
+        <label>Tipo
+          <select id="orgType"><option>Congregación</option><option>Parroquia</option><option>Fundación</option><option>ONG</option><option>Asociación</option><option>Otra entidad</option></select>
+        </label>
+        <label>NIF de la entidad<input id="orgNif" placeholder="G12345678"></label>
+      </div>
+      <label>Correo<input id="authEmail" type="email" required autocomplete="email"></label>
+      <label>Contraseña<input id="authPass" type="password" required minlength="6" autocomplete="current-password"></label>
+      <button class="btn primary big full" id="authSubmit">Crear cuenta</button>
+      <p class="muted small" id="authModeNote"></p>
+      <p><a href="#" id="authSwitch">Ya tengo cuenta, entrar</a></p>
+    </form>
+  </section>
+</main>
+
+<main id="app" class="hidden">
+  <div class="apphead">
+    <div><h2 id="orgTitle"></h2><p class="muted" id="orgSub"></p></div>
+    <button class="btn small" id="logoutBtn">Cerrar sesión</button>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-tab="panel" class="active">Panel</button>
+    <button data-tab="donantes">Donantes</button>
+    <button data-tab="donativos">Donativos</button>
+    <button data-tab="campanas">Campañas</button>
+    <button data-tab="certificados">Certificados</button>
+    <button data-tab="resumen">Resumen anual</button>
+    <button data-tab="datos">Datos</button>
+  </nav>
+  <section id="tabContent"></section>
+</main>
+
+<main id="publicCampaign" class="hidden"></main>
+<div id="toast" class="hidden"></div>
+<div id="printArea" class="hidden"></div>
+
+<footer>
+  <p>Colecta · Gestión de donantes para entidades sin ánimo de lucro en España.</p>
+  <p><a href="#precios">Precios</a> · <a href="guia-modelo-182.html">Guía modelo 182</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad y RGPD</a> · <a href="cookies.html">Cookies</a></p>
+  <p class="muted small">Los certificados y resúmenes generados son borradores orientativos: revísalos con tu gestoría y la normativa vigente antes de usarlos oficialmente.</p>
+</footer>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

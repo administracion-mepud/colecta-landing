@@ -1,0 +1,43 @@
+name: Extract Colecta
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  extract:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Extract ZIP to repository root
+        run: |
+          python3 - <<'PY'
+          import zipfile, pathlib, shutil
+          root = pathlib.Path('.')
+          tmp = pathlib.Path('/tmp/colecta')
+          if tmp.exists(): shutil.rmtree(tmp)
+          tmp.mkdir(parents=True)
+          with zipfile.ZipFile('colecta-landing.zip') as z:
+              print('\n'.join(z.namelist()))
+              z.extractall(tmp)
+          indexes = sorted(tmp.rglob('index.html'), key=lambda p: len(p.parts))
+          if not indexes: raise SystemExit('No index.html in ZIP')
+          src = indexes[0].parent
+          print('Source:', src)
+          for p in src.rglob('*'):
+              rel = p.relative_to(src)
+              if rel.parts[0] in {'.git', '.github', '__MACOSX'}: continue
+              if rel.as_posix() in {'colecta-landing.zip', 'render.yaml'}: continue
+              dest = root / rel
+              if p.is_dir(): dest.mkdir(parents=True, exist_ok=True)
+              else:
+                  dest.parent.mkdir(parents=True, exist_ok=True)
+                  shutil.copy2(p, dest)
+          pathlib.Path('.nojekyll').touch()
+          PY
+          find . -maxdepth 3 -type f -not -path './.git/*' | sort
+      - name: Commit extracted site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then echo "No changes"; else git commit -m "Extract Colecta landing for GitHub Pages [skip ci]" && git push; fi

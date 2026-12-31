@@ -48,3 +48,25 @@ footer{max-width:1080px;margin:0 auto;padding:24px 16px 40px;color:#556}
 .priceCard ul{padding-left:1.2em}.founding{background:#fdf3e7;border-color:#f0d9bd}
 .guide{max-width:860px}.guide h1{font-size:clamp(1.9rem,5vw,2.8rem);line-height:1.15}.guide h2{margin-top:1.6em;color:#7a3b06}
 .guide .callout{background:#fdf3e7;border:1px solid #f0d9bd;border-radius:14px;padding:18px}
+
+/* Encabezado y pie — logo simple oficial (C terracota + corazón dorado) */
+.top{padding:0;background:rgba(255,255,255,.97);border-bottom:1px solid #ead9c2;box-shadow:0 4px 18px rgba(122,59,6,.08)}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:linear-gradient(90deg,#b45a12,#e8a33d)}
+.topInner{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;width:100%}
+.brand{gap:12px;line-height:1.05}
+.brand img{width:auto;height:46px;max-width:190px}
+.brand small{display:block;font-size:.72rem;font-weight:600;color:#8a6a4a;letter-spacing:.02em;margin-top:3px}
+#topNav a{color:#5b2d04;text-decoration:none;font-weight:600;padding:8px 4px;border-bottom:2px solid transparent}
+#topNav a:hover{color:#b45a12;border-bottom-color:#e8a33d}
+.siteFooter{background:#2e1a08;color:#f3e4cf;margin-top:56px}
+.siteFooter a{color:#f7c98a;text-decoration:none}
+.siteFooter a:hover{text-decoration:underline}
+.footerInner{max-width:1120px;margin:0 auto;padding:44px 20px 26px;display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:30px}
+.footerBrand img{width:auto;height:52px;max-width:210px;background:#fff;border-radius:12px;padding:6px 10px}
+.footerBrand p{color:#dcc3a3;max-width:320px}
+.siteFooter h3{color:#fff;font-size:.95rem;text-transform:uppercase;letter-spacing:.06em;margin:.2em 0 .8em}
+.siteFooter ul{list-style:none;margin:0;padding:0}.siteFooter li{margin:.5em 0}
+.footerBottom{border-top:1px solid rgba(255,255,255,.16)}
+.footerBottomInner{max-width:1120px;margin:0 auto;padding:16px 20px 26px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:#cbb091;font-size:.88rem}
+@media(max-width:760px){.footerInner{grid-template-columns:1fr 1fr}.brand img{height:40px}.brand small{display:none}}
+@media(max-width:560px){.topInner{padding:8px 14px}.footerInner{grid-template-columns:1fr;padding-top:34px}}

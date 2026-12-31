@@ -15,12 +15,12 @@
 <link rel="apple-touch-icon" href="img/logo-colecta-192.png">
 <meta property="og:image" content="https://colecta-app.netlify.app/img/logo-colecta-horizontal.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=20261231">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Colecta","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":[{"@type":"Offer","name":"Gratis","price":"0","priceCurrency":"EUR"},{"@type":"Offer","name":"Entidad","price":"12","priceCurrency":"EUR"},{"@type":"Offer","name":"Entidad Plus","price":"24","priceCurrency":"EUR"}],"description":"Gestión de donantes y donativos para congregaciones, fundaciones y entidades sin ánimo de lucro en España."}</script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#" id="brandHome"><img src="img/logo-colecta.png" alt="" width="34" height="34"> Colecta</a>
+<header class="top"><div class="topInner">
+  <a class="brand" href="#" id="brandHome" aria-label="Colecta — inicio"><span><img src="img/logo-colecta-horizontal.png?v=logo-simple" alt="Colecta" width="180" height="46"><small>Donantes y donativos en orden</small></span></a>
   <nav id="topNav">
     <a href="#calculadora">Calculadora fiscal</a>
     <a href="#como">Cómo funciona</a>
@@ -29,7 +29,7 @@
     <button class="btn small" id="navLogin">Entrar</button>
     <button class="btn small primary" id="navRegister">Crear cuenta gratis</button>
   </nav>
-</header>
+</div></header>
 
 <main id="landing">
   <section class="hero">
@@ -174,10 +174,34 @@
 <div id="toast" class="hidden"></div>
 <div id="printArea" class="hidden"></div>
 
-<footer>
-  <p>Colecta · Gestión de donantes para entidades sin ánimo de lucro en España.</p>
-  <p><a href="#precios">Precios</a> · <a href="guia-modelo-182.html">Guía modelo 182</a> · <a href="aviso-legal.html">Aviso legal</a> · <a href="privacidad.html">Privacidad y RGPD</a> · <a href="cookies.html">Cookies</a></p>
-  <p class="muted small">Los certificados y resúmenes generados son borradores orientativos: revísalos con tu gestoría y la normativa vigente antes de usarlos oficialmente.</p>
+<footer class="siteFooter">
+  <div class="footerInner">
+    <div class="footerBrand">
+      <a href="index.html" aria-label="Colecta — inicio"><img src="img/logo-colecta-horizontal.png?v=logo-simple" alt="Colecta" width="210" height="54"></a>
+      <p>Donantes y donativos en orden para congregaciones, fundaciones y ONG pequeñas en España. Sin hojas de cálculo y sin comisión por donativo.</p>
+      <p><a href="mailto:administracion.mepud@gmail.com">administracion.mepud@gmail.com</a></p>
+    </div>
+    <nav aria-label="Producto"><h3>Producto</h3><ul>
+      <li><a href="index.html#como">Cómo funciona</a></li>
+      <li><a href="index.html#precios">Precios</a></li>
+      <li><a href="index.html#calculadora">Calculadora fiscal</a></li>
+      <li><a href="https://mepudadmin.gumroad.com/l/colecta-entidad" target="_blank" rel="noopener">Contratar Entidad · 12 €/mes</a></li>
+    </ul></nav>
+    <nav aria-label="Recursos"><h3>Recursos</h3><ul>
+      <li><a href="guia-modelo-182.html">Guía modelo 182</a></li>
+      <li><a href="index.html#precios">Plan Gratis</a></li>
+      <li><a href="mailto:administracion.mepud@gmail.com?subject=Quiero%20probar%20Colecta">Pedir ayuda para empezar</a></li>
+    </ul></nav>
+    <nav aria-label="Legal"><h3>Legal</h3><ul>
+      <li><a href="aviso-legal.html">Aviso legal</a></li>
+      <li><a href="privacidad.html">Privacidad y RGPD</a></li>
+      <li><a href="cookies.html">Cookies</a></li>
+    </ul></nav>
+  </div>
+  <div class="footerBottom"><div class="footerBottomInner">
+    <span>© 2026 Colecta · Hecha en España para entidades sin ánimo de lucro.</span>
+    <span>Certificados y resúmenes: borradores orientativos, revísalos con tu gestoría.</span>
+  </div></div>
 </footer>
 <script src="config.js"></script>
 <script src="app.js"></script>

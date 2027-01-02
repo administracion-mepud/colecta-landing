@@ -128,7 +128,7 @@ function openAuth(mode) {
 }
 async function register(email, pass, org) {
   if (SUPA) {
-    const r = await supa("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password: pass }) });
+    const r = await supa("/auth/v1/signup?redirect_to=" + encodeURIComponent(location.origin + location.pathname), { method: "POST", body: JSON.stringify({ email, password: pass }) });
     supaToken = r.access_token || ""; localStorage.setItem("colecta_supa_token", supaToken);
     localStorage.setItem("colecta_pending_org", JSON.stringify(org));
     if (!supaToken) throw new Error("Revisa tu correo para confirmar la cuenta y luego entra: tu entidad se creará al entrar por primera vez.");

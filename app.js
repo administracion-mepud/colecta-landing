@@ -90,7 +90,19 @@ async function supaLoad() {
   const [orgs, donors, donations, campaigns, pledges] = await Promise.all([
     supa("/rest/v1/organizations?select=*"), supa("/rest/v1/donors?select=*"),
     supa("/rest/v1/donations?select=*"), supa("/rest/v1/campaigns?select=*"), supa("/rest/v1/recurring_pledges?select=*")]);
-  const org = orgs[0]; if (!org) throw new Error("Sin organización");
+  let org = orgs[0];
+  if (!org) {
+    // Primera entrada tras confirmar el correo: crear la entidad en la nube.
+    let pending = null;
+    try { pending = JSON.parse(localStorage.getItem("colecta_pending_org") || "null"); } catch (e) {}
+    if (!pending || !pending.name) {
+      const name = (typeof prompt !== "undefined" && prompt("Nombre de tu entidad para crear tu cuenta en Colecta:")) || "";
+      if (!name.trim()) throw new Error("Falta el nombre de la entidad.");
+      pending = { name: name.trim(), nif: "", type: "Fundación" };
+    }
+    org = await supaInsert("organizations", { owner_id: me.userId, name: pending.name, nif: pending.nif || null, type: pending.type || "Fundación" });
+    localStorage.removeItem("colecta_pending_org");
+  }
   me = { id: org.id, email: me.email, org: { name: org.name, nif: org.nif, type: org.type, address: org.address || "", bizum: org.bizum || "" } };
   db.donors = donors.map(d => ({ id: d.id, orgId: d.org_id, name: d.name, nif: d.nif, email: d.email, phone: d.phone, consent: d.consent, notes: d.notes }));
   db.donations = donations.map(d => ({ id: d.id, orgId: d.org_id, donorId: d.donor_id, campaignId: d.campaign_id, amount: +d.amount, date: d.date, method: d.method, recurring: d.recurring, thanked: d.thanked }));
@@ -118,8 +130,9 @@ async function register(email, pass, org) {
   if (SUPA) {
     const r = await supa("/auth/v1/signup", { method: "POST", body: JSON.stringify({ email, password: pass }) });
     supaToken = r.access_token || ""; localStorage.setItem("colecta_supa_token", supaToken);
-    if (!supaToken) throw new Error("Revisa tu correo para confirmar la cuenta y luego entra.");
-    me = { email };
+    localStorage.setItem("colecta_pending_org", JSON.stringify(org));
+    if (!supaToken) throw new Error("Revisa tu correo para confirmar la cuenta y luego entra: tu entidad se creará al entrar por primera vez.");
+    me = { email, userId: r.user.id };
     await supaInsert("organizations", { owner_id: r.user.id, name: org.name, nif: org.nif, type: org.type });
     await supaLoad(); return;
   }
@@ -131,7 +144,7 @@ async function login(email, pass) {
   if (SUPA) {
     const r = await supa("/auth/v1/token?grant_type=password", { method: "POST", body: JSON.stringify({ email, password: pass }) });
     supaToken = r.access_token; localStorage.setItem("colecta_supa_token", supaToken);
-    me = { email }; await supaLoad(); return;
+    me = { email, userId: r.user.id }; await supaLoad(); return;
   }
   const user = db.users.find(u => u.email === email);
   if (!user || user.passHash !== await hash(pass)) throw new Error("Correo o contraseña incorrectos.");
